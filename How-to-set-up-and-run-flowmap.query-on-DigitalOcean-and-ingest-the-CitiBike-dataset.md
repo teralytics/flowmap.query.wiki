@@ -1,5 +1,8 @@
 ## Set up a droplet and connect to it
-Create a 2GB RAM Ubuntu 18.04 droplet. You'll see the IP address of your new droplet: x.x.x.x. Connect to it via SSH:
+
+Create a 2GB RAM Ubuntu 18.04 droplet on [DigitalOcean](https://www.digitalocean.com/) (costs $10 per month). 
+
+In the Control Panel you should see the IP address of your new droplet. Connect to it via SSH:
 
     ssh root@x.x.x.x
 
@@ -11,16 +14,25 @@ Create a 2GB RAM Ubuntu 18.04 droplet. You'll see the IP address of your new dro
     sudo apt-get install clickhouse-client clickhouse-server
     sudo service clickhouse-server start
 
-## Download NYC CitiBike data
+You will need to pick a password for ClickHouse during this process.
 
-    for i in `seq 1 12`; do wget -P citibike-trips/ `printf "https://s3.amazonaws.com/tripdata/2018%02d-citibike-tripdata.csv.zip" $i`; done
-sudo apt-get install unzip
-unzip "citibike-trips/*.zip" -d citibike-trips/
+
+## Download NYC CitiBike data (part of it)
+
+Download the data for 2018:
+
+    for month in `seq 1 12`; do wget -P citibike-trips/ \
+    `printf "https://s3.amazonaws.com/tripdata/2018%02d-citibike-tripdata.csv.zip" $month`; done
+
+Unzip it:
+
+    sudo apt-get install unzip
+    unzip "citibike-trips/*.zip" -d citibike-trips/
 
 
 
 ## Ingest CitiBike data
-    clickhouse-client --password XXX --query="
+    clickhouse-client --password YOUR_CLICKHOUSE_PASSWORD --query="
     CREATE TABLE nyc_citibike_trips (
     start_date Date,
     trip_duration UInt16,
@@ -37,7 +49,7 @@ unzip "citibike-trips/*.zip" -d citibike-trips/
     for csvfile in citibike-trips/*.csv; do cat $csvfile | \
     awk -F, -v OFS=',' '{print     substr($2,2,10),$1,substr($2,2,19),substr($3,2,19),$4,$8,$12,$13,$14,$15,$16}' | \
     sed '1d;$d' | \
-    clickhouse-client --password XXX --query="INSERT INTO nyc_citibike_trips FORMAT CSV"; \
+    clickhouse-client --password YOUR_CLICKHOUSE_PASSWORD --query="INSERT INTO nyc_citibike_trips FORMAT CSV"; \
     done
 
 
@@ -70,7 +82,7 @@ Find and Uncomment the line `<listen_host>::</listen_host>`. Restart ClickHouse.
 ## Install dependencies and build flowmap.query
 
     npm install
-    echo CLICKHOUSE_URL="http://localhost:8123?enable_http_compression=1&password=XXX" > .env
+    echo CLICKHOUSE_URL="http://localhost:8123?enable_http_compression=1&password=YOUR_CLICKHOUSE_PASSWORD" > .env
 
 You need to provide a Mapbox access token for the base map to work. [Sign up here](https://account.mapbox.com/auth/signup/) if you don't have one yet.
 
