@@ -95,5 +95,8 @@ You need to provide a Mapbox access token for the base map to work. [Sign up her
 PM2 will automatically restart flowmap.query if it crashes and if the server restarts.
 
     npm install pm2@latest -g
-    env $(cat .env) NODE_ENV=production pm2 start backend/server.js
     pm2 startup systemd
+
+## Start flowmap.query
+
+    env $(cat .env) NODE_ENV=production pm2 start backend/server.js
