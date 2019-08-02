@@ -1,7 +1,7 @@
 ## Create a droplet
 
 Create a 2GB RAM Ubuntu 18.04 droplet on [DigitalOcean](https://www.digitalocean.com/) (costs $10 per month). 
-If you database is small, you can later scale it down to a 1GB RAM droplet which costs $5 per month. But 1GB is unfortunately not enough to build the app from source.
+If you database is small, you can later scale it down to a 1GB RAM droplet which costs $5 per month. But 1GB is unfortunately not enough to build the app from source with Node.js.
 
 ##  Connect to the droplet
 In the [projects page](https://cloud.digitalocean.com/projects/) you should see the IP address of your new droplet. Connect to it via SSH from your terminal or using "Access console" directly from your [projects page](https://cloud.digitalocean.com/projects/):
