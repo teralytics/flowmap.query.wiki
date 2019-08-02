@@ -1,8 +1,9 @@
-## Set up a droplet and connect to it
+## Create a droplet
 
 Create a 2GB RAM Ubuntu 18.04 droplet on [DigitalOcean](https://www.digitalocean.com/) (costs $10 per month). 
 
-In the Control Panel you should see the IP address of your new droplet. Connect to it via SSH:
+##  Connect to the droplet
+In the [projects page](https://cloud.digitalocean.com/projects/) you should see the IP address of your new droplet. Connect to it via SSH from your terminal or using "Access console" directly from your [projects page](https://cloud.digitalocean.com/projects/):
 
     ssh root@x.x.x.x
 
