@@ -18,7 +18,7 @@ Alternatively, you can use "Access console" directly on the projects page.
     sudo apt-get install clickhouse-client clickhouse-server
     sudo service clickhouse-server start
 
-You will need to pick a password for ClickHouse during this process.
+You will need to set a password for ClickHouse during this process.
 
 
 ## Download NYC CitiBike data (part of it)
